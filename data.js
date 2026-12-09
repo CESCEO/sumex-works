@@ -1,0 +1,52 @@
+// 수멕스 업무 웹앱 베타: 기초 데이터 (가격·환자정보·비밀번호는 넣지 않는다)
+window.SW_DATA = {
+  version: "베타 0.1 (2026-12-09)",
+  company: { name: "주식회사 수멕스", bizNo: "435-81-03240", ceo: "최승수", email: "ces@sumex.co.kr" },
+  staff: [
+    { id: "ces", name: "최은성", role: "영업 (베타 담당)", beta: true },
+    { id: "kwak", name: "곽병준", role: "창고·출고", beta: false },
+    { id: "bang", name: "방혜진", role: "영업지원·마감 검토", beta: false },
+  ],
+  // 간납사·병원 사이트. 계정은 앱에 저장하지 않는다 (Aside Vault에 보관).
+  gnaps: [
+    { id: "smartm", name: "스마트엠케어", url: "https://smartmm.co.kr" },
+    { id: "ezmedi", name: "이지메디컴", url: "https://b2b.mdvan.net" },
+    { id: "snuhls", name: "SNUHLS (분당서울대)", url: "https://www.snuhls.com" },
+    { id: "total", name: "토탈메디칼 GPO", url: "http://gpo.totalmedical.co.kr" },
+    { id: "carecamp", name: "케어캠프", url: "" },
+    { id: "gi", name: "지아이글로벌", url: "" },
+    { id: "sevit", name: "연세의료원 SEVIT", url: "" },
+  ],
+  // stmt: hform=병원 양식·수멕스 작성 / ours=수멕스 양식 / site=간납사 사이트 출력 / site+ours=주로 사이트, 간혹 수멕스 / mail=메일로 양식 옴
+  hospitals: [
+    { id: "lion", name: "청담리온", group: "사용분", stmt: "hform", gnap: null, fax: false, udi: false, owner: "ces", link: "https://cesceo.github.io/lion-sumex/" },
+    { id: "sejong", name: "세종스포츠정형외과", group: "사용분", stmt: "hform", gnap: null, fax: true, udi: false, owner: "ces", link: "https://cesceo.github.io/sejong-sumex/" },
+    { id: "seoulchuk", name: "서울척병원 (지아이글로벌)", group: "사용분", stmt: "site", gnap: "gi", fax: false, udi: false, owner: "ces" },
+    { id: "jump", name: "서울점프정형외과", group: "사용분", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "dubalo", name: "두발로병원", group: "사용분", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "seongnam", name: "성남시의료원", group: "사용분", stmt: "mail", gnap: "ezmedi", fax: false, udi: false, owner: "ces" },
+    { id: "kbsamsung", name: "강북삼성병원", group: "사용분", stmt: "ours", gnap: "carecamp", fax: true, udi: false, owner: "ces", note: "사용분은 보통 전화로 옴" },
+    { id: "hyemin", name: "혜민병원", group: "판매", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "kimjo", name: "김앤조정형외과", group: "판매", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "guri", name: "구리센트럴병원", group: "판매", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "muchuk", name: "연세무척나은병원", group: "판매", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "harrison", name: "청담해리슨", group: "판매", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "haneul", name: "하늘병원", group: "판매", stmt: "ours", gnap: null, fax: false, udi: false, owner: "ces" },
+    { id: "kuanam", name: "고대안암병원", group: "대학병원", stmt: "site", gnap: "smartm", fax: false, udi: true, owner: "ces" },
+    { id: "kuansan", name: "고대안산병원", group: "대학병원", stmt: "site", gnap: "smartm", fax: false, udi: true, owner: "ces" },
+    { id: "kuguro", name: "고대구로병원", group: "대학병원", stmt: "site", gnap: "smartm", fax: false, udi: true, owner: "ces" },
+    { id: "snuh", name: "서울대병원", group: "대학병원", stmt: "site+ours", gnap: "ezmedi", fax: false, udi: false, owner: "ces" },
+    { id: "snubh", name: "분당서울대병원", group: "대학병원", stmt: "site", gnap: "snuhls", fax: false, udi: false, owner: "ces" },
+    { id: "eulji", name: "노원을지병원", group: "대학병원", stmt: "site", gnap: "total", fax: false, udi: false, owner: "ces" },
+    { id: "severance", name: "신촌세브란스병원", group: "대학병원", stmt: "site", gnap: "sevit", fax: false, udi: true, owner: "", note: "UDI 등록 필요 예정, 담당 확인 필요" },
+  ],
+  stmtLabel: {
+    hform: "병원 양식 · 수멕스 작성",
+    ours: "수멕스 양식 · 수멕스 작성",
+    site: "간납사 사이트에서 출력",
+    "site+ours": "주로 간납사 사이트, 간혹 수멕스 명세서",
+    mail: "메일로 온 양식에 작성",
+  },
+  ecountKinds: ["판매", "사용분", "가납", "교환", "샘플"],
+  carryReasons: ["재고 없음", "일정상 납품 연기", "기타"],
+};
